@@ -1,0 +1,67 @@
+<p>user-form works!</p>
+<div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.5);">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title">
+                    {{ isNewUser ? 'Crear Nuevo Usuario' : 'Editar Usuario ID: ' + user.id }}
+                </h5>
+                <button type="button" class="btn-close btn-close-white" (click)="onCancel()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                
+                <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+                <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+                <form (ngSubmit)="onSave()">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="username" class="form-label">Nombre de Usuario</label>
+                            <input type="text" class="form-control" id="username" 
+                                   [(ngModel)]="formData.username" name="username" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" 
+                                   [(ngModel)]="formData.email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Contraseña {{ !isNewUser ? '(Dejar vacío para no cambiar)' : '' }}</label>
+                            <input type="password" class="form-control" id="password" 
+                                   [(ngModel)]="formData.password" name="password" [required]="isNewUser">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check form-switch mt-4 pt-1">
+                                <input class="form-check-input" type="checkbox" role="switch" id="isAdmin"
+                                       [(ngModel)]="formData.is_admin" name="is_admin">
+                                <label class="form-check-label" for="isAdmin">
+                                    Es Administrador (Rol: {{ formData.is_admin ? 'admin' : 'user' }})
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="isActive"
+                                       [(ngModel)]="formData.is_active" name="is_active">
+                                <label class="form-check-label" for="isActive">
+                                    Usuario Activo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer mt-4">
+                        <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">{{ isNewUser ? 'Crear' : 'Guardar Cambios' }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+/* styles.css */
+
+/* Correcciones de altura y eliminación de márgenes predeterminados */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+app-root {
+    display: block;
+    height: 100%;
+}
+
+/* Aplicar el fondo principal (dark mode) a toda la aplicación */
+body {
+    background-color: #1a1a2e; 
+    font-family: Arial, sans-serif; /* Fuente base */
+}

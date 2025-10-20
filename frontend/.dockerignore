@@ -1,0 +1,17 @@
+# frontend/.dockerignore
+# Ignorar carpetas generadas localmente
+/node_modules
+/dist
+/.angular/cache
+
+# Ignorar archivos de configuración de VSCode
+/.vscode
+
+# Ignorar archivos locales y de Git
+.git
+.gitignore
+
+# Ignorar archivos de registro
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

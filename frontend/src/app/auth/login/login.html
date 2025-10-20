@@ -1,0 +1,46 @@
+<div class="login-container">
+    <div class="login-card">
+        <h3 class="card-title">Iniciar Sesión</h3>
+        
+        <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            
+            <div class="form-group">
+                <label for="emailInput" class="form-label">Correo Electrónico</label>
+                <input 
+                    type="email" 
+                    class="form-input" 
+                    id="emailInput" 
+                    formControlName="email"
+                    placeholder="tu@ejemplo.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passwordInput" class="form-label">Contraseña</label>
+                <input 
+                    type="password" 
+                    class="form-input" 
+                    id="passwordInput" 
+                    formControlName="password"
+                    placeholder="********"
+                    required
+                >
+            </div>
+            
+            <button type="submit" class="submit-button" [disabled]="loginForm.invalid">
+                Entrar
+            </button>
+        </form>
+
+        <div class="register-link">
+            <small>¿No tienes cuenta? 
+                <a routerLink="/auth/register">Regístrate aquí</a>
+            </small>
+        </div>
+    </div>
+</div>

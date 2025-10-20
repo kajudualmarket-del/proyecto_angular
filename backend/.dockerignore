@@ -1,0 +1,19 @@
+# backend/.dockerignore
+# Ignorar carpetas de entornos virtuales de Python
+/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+
+# Ignorar carpetas de VSCode y Git
+/.vscode
+.git
+.gitignore
+
+# Ignorar datos de la base de datos local (si se generan)
+/data
+
+# Ignorar archivos de registro
+*.log

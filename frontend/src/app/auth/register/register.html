@@ -1,0 +1,60 @@
+<div class="login-container">
+    <div class="login-card">
+        <h3 class="card-title">Crear Cuenta</h3>
+        
+        <div *ngIf="message" [ngClass]="{'error-message': !isSuccess, 'success-message': isSuccess}">
+            {{ message }}
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            
+            <div class="form-group">
+                <label for="emailInput" class="form-label">Correo Electrónico</label>
+                <input 
+                    type="email" 
+                    class="form-input" 
+                    id="emailInput" 
+                    formControlName="email"
+                    placeholder="tu@ejemplo.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passwordInput" class="form-label">Contraseña</label>
+                <input 
+                    type="password" 
+                    class="form-input" 
+                    id="passwordInput" 
+                    formControlName="password"
+                    placeholder="Mínimo 6 caracteres"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPasswordInput" class="form-label">Confirmar Contraseña</label>
+                <input 
+                    type="password" 
+                    class="form-input" 
+                    id="confirmPasswordInput" 
+                    formControlName="confirmPassword"
+                    required
+                >
+                <div *ngIf="registerForm.errors?.['mismatch'] && registerForm.get('confirmPassword')?.touched" class="validation-error">
+                    Las contraseñas no coinciden.
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-button" [disabled]="registerForm.invalid">
+                Registrarme
+            </button>
+        </form>
+
+        <div class="register-link">
+            <small>¿Ya tienes cuenta? 
+                <a routerLink="/auth/login">Inicia Sesión aquí</a>
+            </small>
+        </div>
+    </div>
+</div>

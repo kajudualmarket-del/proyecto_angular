@@ -1,0 +1,57 @@
+#####################################################################
+# 1. DEPENDENCIAS Y COMPILACIÓN DE FRONTEND (ANGULAR)
+#####################################################################
+# Ignora la carpeta principal de Node_modules en la raíz
+/frontend/node_modules
+
+# Ignora las carpetas de salida de compilación de Angular
+/frontend/dist
+/frontend/.angular
+
+# Logs de NPM y Yarn
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+#####################################################################
+# 2. DEPENDENCIAS Y COMPILACIÓN DE BACKEND (PYTHON/FASTAPI)
+#####################################################################
+# Archivos de caché de Python
+__pycache__/
+*.pyc
+
+# Ambientes virtuales (venv)
+/.venv
+/venv
+
+# Logs y cachés de Python
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+#####################################################################
+# 3. DOCKER Y ENTORNO
+#####################################################################
+# Archivos de variables de entorno (Contienen secretos como claves DB, JWT)
+# Es CRÍTICO que estos archivos NO se suban al repositorio público.
+.env
+.env.*
+
+# Logs de Docker
+docker-compose.log
+*.log
+
+#####################################################################
+# 4. IDEs Y ARCHIVOS DE SISTEMA (De tu lista)
+#####################################################################
+# IDEs y editores (Visual Studio Code, IntelliJ, etc.)
+.idea/
+.vscode/
+.history/
+*.sublime-workspace
+*.launch
+.settings/
+
+# Archivos de Sistema Operativo
+.DS_Store
+Thumbs.db

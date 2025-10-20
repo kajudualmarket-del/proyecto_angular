@@ -1,0 +1,112 @@
+/* layout.css */
+/* Colores usados: 
+   Fondo oscuro general: #1a1a2e 
+   Sidebar/Menú: #1f283b (Igual que la tarjeta de Login)
+   Color vibrante: #00b894 (Verde eléctrico)
+*/
+
+.layout-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #1a1a2e; /* Fondo oscuro */
+}
+
+/* 1. Estilo del Sidebar (Menú Lateral) */
+.sidebar {
+    width: 250px;
+    background-color: #1f283b; 
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    color: #f0f0f0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #2c3a50;
+    padding-bottom: 15px;
+}
+
+.logo a {
+    color: #00b894; /* Color vibrante para el título */
+    text-decoration: none;
+}
+
+/* 2. Estilos de la Navegación */
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Permite que la lista ocupe el espacio antes del botón */
+}
+
+.nav-item {
+    margin-bottom: 10px;
+}
+
+.nav-link {
+    display: block;
+    padding: 12px 15px;
+    color: #a0a0a0;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-link:hover {
+    background-color: #2c3a50;
+    color: #f0f0f0;
+}
+
+.nav-link.active {
+    background-color: #00b894; /* Color vibrante para el elemento activo */
+    color: #1f283b; /* Texto oscuro sobre el color vibrante */
+    font-weight: bold;
+}
+
+/* 3. Área de Contenido Principal */
+.content {
+    flex-grow: 1; /* Ocupa el espacio restante */
+    padding: 30px;
+    color: #f0f0f0; /* Texto claro para el contenido */
+}
+
+/* 4. Botón de Cerrar Sesión */
+.logout-button {
+    margin-top: auto; /* Empuja el botón hacia la parte inferior */
+    padding: 10px 15px;
+    border: 1px solid #e74c3c; /* Borde rojo */
+    border-radius: 6px;
+    background-color: transparent;
+    color: #e74c3c; /* Texto rojo */
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.logout-button:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* layout.css (DEBE TENER ESTO) */
+.layout-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #1a1a2e; 
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #1f283b; 
+    /* ... el resto de los estilos del menú oscuro ... */
+}
+
+.content {
+    flex-grow: 1; 
+    padding: 30px;
+    color: #f0f0f0; /* Texto claro para el contenido del dashboard */
+}
+/* ... (estilos para .nav-link, .active, .logout-button) ... */

@@ -1,0 +1,118 @@
+/* Colores: 
+   Fondo principal: #1a1a2e (Azul oscuro/Negro)
+   Fondo tarjeta: #1f283b (Gris/Azul oscuro un poco más claro)
+   Color vibrante (primario): #00b894 (Verde eléctrico) 
+*/
+
+/* 1. Centrado Total de la Página */
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    background-color: #1a1a2e; /* Fondo oscuro y elegante */
+}
+
+/* 2. Estilo de la Tarjeta de Login */
+.login-card {
+    background-color: #1f283b; 
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Sombra intensa para que flote */
+    width: 100%;
+    max-width: 400px;
+    color: #f0f0f0; /* Texto blanco/gris claro */
+    transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-5px); /* Pequeño efecto hover */
+}
+
+.card-title {
+    text-align: center;
+    color: #00b894; /* Color vibrante para el título */
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* 3. Estilos del Formulario */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #a0a0a0; /* Gris claro para las etiquetas */
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background-color: #2c3a50; /* Fondo del input un poco más claro que la tarjeta */
+    color: #f0f0f0;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    border-color: #00b894; /* Borde del input al enfocar */
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 184, 148, 0.5);
+}
+
+/* 4. Botón de Enviar (Vibrante) */
+.submit-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #00b894; /* Color primario vibrante */
+    color: #1a1a2e; /* Texto oscuro sobre el botón */
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.submit-button:hover:not(:disabled) {
+    background-color: #00d287; /* Tono más claro al pasar el mouse */
+}
+
+.submit-button:disabled {
+    background-color: #505050; /* Gris oscuro cuando está deshabilitado */
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* 5. Otros Elementos */
+.register-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.register-link a {
+    color: #00b894; /* El mismo color vibrante para el enlace */
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    background-color: #c0392b; /* Fondo rojo para errores */
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
